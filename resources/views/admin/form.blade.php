@@ -1,0 +1,413 @@
+@extends('admin.layouts.app')
+
+@section('content')
+<div class="page-content">
+                    <div class="container-fluid">
+
+                        <div class="row">
+                            <div class="col-xl-6">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h4 class="card-title">Form Controls </h4>
+                                        <p class="card-subtitle mb-4">Textual form controls—like <code>input</code>s,<code> selects</code>, and<code> textare</code>s—are styled with the .form-control class. Included are styles for general appearance, focus state, sizing, and more. </p>
+    
+                                        <form>
+                                            <div class="form-group">
+                                                <label for="simpleinput">Text</label>
+                                                <input type="text" id="simpleinput" class="form-control" placeholder="Enter your text">
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label for="example-password">Password</label>
+                                                <input type="password" id="example-password" class="form-control" value="password">
+                                            </div>
+                                                    
+                                            <div class="form-group">
+                                                <label for="exampleFormControlInput1">Email address</label>
+                                                <input type="email" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com">
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="exampleFormControlSelect1">Select</label>
+                                                <select class="form-control" id="exampleFormControlSelect1">
+                                                    <option>1</option>
+                                                    <option>2</option>
+                                                    <option>3</option>
+                                                    <option>4</option>
+                                                    <option>5</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="exampleFormControlSelect2">Multiple Select</label>
+                                                <select multiple class="form-control" id="exampleFormControlSelect2">
+                                                    <option>1</option>
+                                                    <option>2</option>
+                                                    <option>3</option>
+                                                    <option>4</option>
+                                                    <option>5</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="exampleFormControlTextarea1">Textarea</label>
+                                                <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="formControlRange">Range input</label>
+                                                <input type="range" class="form-control-range" id="formControlRange">
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="customRange3">Custom Range</label>
+                                                <input type="range" class="custom-range" min="0" max="5" step="0.5" id="customRange3">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>File Browser</label>
+                                                <div class="custom-file">
+                                                    <input type="file" class="custom-file-input" id="customFile">
+                                                    <label class="custom-file-label" for="customFile">Choose file</label>
+                                                </div>            
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="example-readonly">Readonly</label>
+                                                <input type="text" id="example-readonly" class="form-control" readonly="" value="Readonly value">
+                                            </div>
+                                            
+                                            <div class="form-group">
+                                                <label for="example-disable">Disabled</label>
+                                                <input type="text" class="form-control" id="example-disable" disabled="" value="Disabled value">
+                                            </div>
+                                            
+                                            <div class="form-group">
+                                                <label for="example-static">Static control</label>
+                                                <input type="text" readonly class="form-control-plaintext" id="example-static" value="email@example.com">
+                                            </div>
+                                            
+                                            <div class="form-group mb-0">
+                                                <label for="example-helping">Helping text</label>
+                                                <input type="text" id="example-helping" class="form-control" placeholder="Helping text">
+                                                <span class="help-block"><small>A block of help text that breaks onto a new line and may extend beyond one line.</small></span>
+                                            </div>
+                                            
+                                        </form>
+                                    </div>
+                                    <!-- end card-body-->
+                                </div>
+                                <!-- end card -->
+
+                                <div class="card">
+                                    <div class="card-body">
+                        
+                                        <h4 class="card-title">Basic Forms</h4>
+                                        <p class="card-subtitle mb-4">Here’s a quick example to demonstrate Bootstrap’s form styles. Keep reading for documentation on required classes, form layout, and more.</p>
+
+                                        <form>
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">Email address</label>
+                                                <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Enter email">
+                                                <small id="emailHelp" class="form-text text-muted">We'll never share your email with anyone else.</small>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="exampleInputPassword1">Password</label>
+                                                <input type="password" class="form-control" id="exampleInputPassword1" placeholder="Password">
+                                            </div>
+                                            <div class="form-group mb-3">
+                                                <div class="custom-control custom-checkbox">
+                                                    <input type="checkbox" class="custom-control-input" id="checkmeout0">
+                                                    <label class="custom-control-label" for="checkmeout0">Check me out !</label>
+                                                </div>
+                                            </div>
+                                            <button type="submit" class="btn btn-primary">Submit</button>
+                                        </form>
+                        
+                                    </div> <!-- end card-body-->
+                                </div> <!-- end card-->
+
+                                <div class="card">
+                                    <div class="card-body">
+                        
+                                        <h4 class="card-title">Horizontal Form</h4>
+                                        <p class="card-subtitle mb-4">Create horizontal forms with the grid by adding the <code>.row</code> class to form groups and using the <code>.col-*-*</code> classes to specify the width of your labels and controls. Be sure to add <code>.col-form-label</code> to your <code>&lt;label&gt;</code>s as well so they’re vertically centered with their associated form controls.</p>
+                                        
+                                        <form class="form-horizontal">
+                                            <div class="form-group row mb-3">
+                                                <label for="inputEmail3" class="col-3 col-form-label">Email</label>
+                                                <div class="col-9">
+                                                    <input type="email" class="form-control" id="inputEmail3" placeholder="Email">
+                                                </div>
+                                            </div>
+                                            <div class="form-group row mb-3">
+                                                <label for="inputPassword3" class="col-3 col-form-label">Password</label>
+                                                <div class="col-9">
+                                                    <input type="password" class="form-control" id="inputPassword3" placeholder="Password">
+                                                </div>
+                                            </div>
+                                            <div class="form-group row mb-3">
+                                                <label for="inputPassword5" class="col-3 col-form-label">Re Password</label>
+                                                <div class="col-9">
+                                                    <input type="password" class="form-control" id="inputPassword5" placeholder="Retype Password">
+                                                </div>
+                                            </div>
+                                            <div class="form-group row mb-3 justify-content-end">
+                                                <div class="col-9">
+                                                    <div class="custom-control custom-checkbox">
+                                                        <input type="checkbox" class="custom-control-input" id="checkmeout">
+                                                        <label class="custom-control-label" for="checkmeout">Check me out !</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group mb-0 justify-content-end row">
+                                                <div class="col-9">
+                                                    <button type="submit" class="btn btn-info  ">Sign in</button>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div> <!-- end card-body-->
+                                </div> <!-- end card-->
+
+                            </div> <!-- end col -->
+                        
+                            <div class="col-xl-6">
+                                <div class="card">
+                                    <div class="card-body">
+                        
+                                        <h4 class="card-title">Checkboxes and Radios</h4>
+                                        <p class="card-subtitle mb-4">Each checkbox and radio <code>&lt;input&gt;</code> and <code>&lt;label&gt;</code> pairing is wrapped in a <code>&lt;div&gt;</code> to create our custom control. Structurally, this is the same approach as our default <code>.form-check</code>.</p>
+
+                                        <h6>Checkboxes</h6>
+                                        <!-- Checkboxes--> 
+                                        <div class="mt-3">
+                                            <div class="custom-control custom-checkbox">
+                                                <input type="checkbox" class="custom-control-input" id="customCheck1">
+                                                <label class="custom-control-label" for="customCheck1">Check this custom checkbox</label>
+                                            </div>
+                                            <div class="custom-control custom-checkbox">
+                                                <input type="checkbox" class="custom-control-input" id="customCheck2">
+                                                <label class="custom-control-label" for="customCheck2">Check this custom checkbox</label>
+                                            </div>
+                                        </div>
+
+                                        <h6 class="mt-4">Inline Checkbox</h6>
+                                        <!-- Inline--> 
+
+                                        <div class="mt-3">
+                                            <div class="custom-control custom-checkbox custom-control-inline">
+                                                <input type="checkbox" class="custom-control-input" id="customCheck3">
+                                                <label class="custom-control-label" for="customCheck3">Check this custom checkbox</label>
+                                            </div>
+                                            <div class="custom-control custom-checkbox custom-control-inline">
+                                                <input type="checkbox" class="custom-control-input" id="customCheck4">
+                                                <label class="custom-control-label" for="customCheck4">Check this custom checkbox</label>
+                                            </div>
+                                        </div>
+
+                                        <!-- Disabled--> 
+
+                                        <div class="mt-2">
+                                            <div class="custom-control custom-checkbox custom-control-inline">
+                                                <input type="checkbox" class="custom-control-input" id="customCheck5" checked disabled>
+                                                <label class="custom-control-label" for="customCheck5">Check this custom checkbox</label>
+                                            </div>
+                                            <div class="custom-control custom-checkbox custom-control-inline">
+                                                <input type="checkbox" class="custom-control-input" id="customCheck6" disabled>
+                                                <label class="custom-control-label" for="customCheck6">Check this custom checkbox</label>
+                                            </div>
+                                        </div>
+
+
+                                        <h6 class="mt-4">Radios</h6>
+                                        <!-- Radios--> 
+
+                                        <div class="mt-3">
+                                            <div class="custom-control custom-radio">
+                                                <input type="radio" id="customRadio1" name="customRadio" class="custom-control-input">
+                                                <label class="custom-control-label" for="customRadio1">Toggle this custom radio</label>
+                                            </div>
+                                            <div class="custom-control custom-radio">
+                                                <input type="radio" id="customRadio2" name="customRadio" class="custom-control-input">
+                                                <label class="custom-control-label" for="customRadio2">Or toggle this other custom radio</label>
+                                            </div>
+                                        </div> 
+
+                                        <!-- Inline--> 
+                                        <h6 class="mt-4">Inline Radios</h6>
+
+                                        <div class="mt-3">
+                                            <div class="custom-control custom-radio custom-control-inline">
+                                                <input type="radio" id="customRadio3" name="customRadio1" class="custom-control-input">
+                                                <label class="custom-control-label" for="customRadio3">Toggle this custom radio</label>
+                                            </div>
+                                            <div class="custom-control custom-radio custom-control-inline">
+                                                <input type="radio" id="customRadio4" name="customRadio1" class="custom-control-input">
+                                                <label class="custom-control-label" for="customRadio4">Or toggle this other custom radio</label>
+                                            </div>
+                                        </div>
+
+                                        <!-- Disabled--> 
+
+                                        <div class="mt-2">
+                                            <div class="custom-control custom-radio custom-control-inline">
+                                                <input type="radio" id="customRadio5" name="customRadio2" class="custom-control-input" disabled>
+                                                <label class="custom-control-label" for="customRadio5">Toggle this custom radio</label>
+                                            </div>
+                                            <div class="custom-control custom-radio custom-control-inline">
+                                                <input type="radio" id="customRadio6" name="customRadio2" class="custom-control-input" checked disabled>
+                                                <label class="custom-control-label" for="customRadio6">Or toggle this other custom radio</label>
+                                            </div>
+                                        </div>
+                        
+                                    </div> <!-- end card-body-->
+                                </div> <!-- end card-->
+
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h4 class="card-title">Sizing</h4>
+                                        <p class="card-subtitle mb-4">Set heights using classes like <code>.form-control-lg</code> and <code>.form-control-sm</code>.</p>
+
+                                        <h6 class="mb-3">Input Sizing</h6>
+                                        <input class="form-control form-control-lg mb-3" type="text" placeholder=".form-control-lg">
+                                        <input class="form-control mb-3" type="text" placeholder="Default input">
+                                        <input class="form-control form-control-sm" type="text" placeholder=".form-control-sm">
+                                        
+                                        <h6 class="mt-4 mb-3">Select Sizing</h6>
+                                        <select class="form-control form-control-lg mb-3">
+                                            <option>Large select</option>
+                                        </select>
+
+                                        <select class="form-control mb-3">
+                                            <option>Default select</option>
+                                        </select>
+
+                                        <select class="form-control form-control-sm">
+                                            <option>Small select</option>
+                                        </select>
+
+                                    </div> <!-- end card-body-->
+                                </div> <!-- end card -->
+
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h4 class="card-title">Horizontal Form Label Sizing</h4>
+                                        <p class="card-subtitle mb-4">Be sure to use <code>.col-form-label-sm</code> or <code>.col-form-label-lg</code> to your <code>&lt;label&gt;</code>s or <code>&lt;legend&gt;</code>s to correctly follow the size of <code>.form-control-lg</code> and <code>.form-control-sm</code>.</p>
+                                        <form>
+                                            <div class="form-group row">
+                                                <label for="colFormLabelSm" class="col-sm-2 col-form-label col-form-label-sm">Email</label>
+                                                <div class="col-sm-10">
+                                                <input type="email" class="form-control form-control-sm" id="colFormLabelSm" placeholder="col-form-label-sm">
+                                                </div>
+                                            </div>
+                                            <div class="form-group row">
+                                                <label for="colFormLabel" class="col-sm-2 col-form-label">Email</label>
+                                                <div class="col-sm-10">
+                                                <input type="email" class="form-control" id="colFormLabel" placeholder="col-form-label">
+                                                </div>
+                                            </div>
+                                            <div class="form-group row mb-0">
+                                                <label for="colFormLabelLg" class="col-sm-2 col-form-label col-form-label-lg">Email</label>
+                                                <div class="col-sm-10">
+                                                <input type="email" class="form-control form-control-lg" id="colFormLabelLg" placeholder="col-form-label-lg">
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div> <!-- end card-body-->
+                                </div> <!-- end card -->
+
+
+                                <div class="card">
+                                    <div class="card-body">
+                        
+                                        <h4 class="card-title">Input Group</h4>
+                                        <p class="card-subtitle mb-4">Easily extend form controls by adding text, buttons, or button groups on either side of textual inputs, custom selects, and custom file inputs</p>
+
+                                        <div class="form-group">
+                                            <label>Static</label>
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text" id="basic-addon1">@</span>
+                                                </div>
+                                                <input type="text" class="form-control" placeholder="Username" aria-label="Username" aria-describedby="basic-addon1">
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label>Dropdowns</label>
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <button class="btn btn-primary   dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Dropdown</button>
+                                                    <div class="dropdown-menu">
+                                                        <a class="dropdown-item" href="#">Action</a>
+                                                        <a class="dropdown-item" href="#">Another action</a>
+                                                        <a class="dropdown-item" href="#">Something else here</a>
+                                                    </div>
+                                                </div>
+                                                <input type="text" class="form-control" placeholder="" aria-label="" aria-describedby="basic-addon1">
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label>Buttons</label>
+                                            <div class="input-group">
+                                                <input type="text" class="form-control" placeholder="Recipient's username" aria-label="Recipient's username">
+                                                <div class="input-group-append">
+                                                    <button class="btn btn-dark  " type="button">Button</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                        
+                                    </div> <!-- end card-body-->
+                                </div> <!-- end card-->
+
+                                <div class="card">
+                                    <div class="card-body">
+                        
+                                        <h4 class="card-title">Inline Form</h4>
+                                        <p class="card-subtitle mb-4">Use the <code>.form-inline</code> class to display a series of labels, form controls, and buttons on a single horizontal row. Form controls within inline forms vary slightly from their default states. Controls only appear inline in viewports that are at least 576px wide to account for narrow viewports on mobile devices.</p>
+                                        
+                                        <form class="form-inline">
+                                            <div class="form-group">
+                                                <label for="staticEmail2" class="sr-only">Email</label>
+                                                <input type="text" readonly class="form-control-plaintext" id="staticEmail2" value="email@example.com">
+                                            </div>
+                                            <div class="form-group mx-sm-3">
+                                                <label for="inputPassword2" class="sr-only">Password</label>
+                                                <input type="password" class="form-control" id="inputPassword2" placeholder="Password">
+                                            </div>
+                                            <button type="submit" class="btn btn-primary">Confirm identity</button>
+                                        </form>
+                                        
+                                        <!-- Auto-sizing -->
+                                        <h6 class="mt-4 mb-3">Auto Sizing</h6>
+                                        <form>
+                                            <div class="form-row align-items-center">
+                                                <div class="col-auto">
+                                                    <label class="sr-only" for="inlineFormInput">Name</label>
+                                                    <input type="text" class="form-control mb-2" id="inlineFormInput" placeholder="Jane Doe">
+                                                </div>
+                                                <div class="col-auto">
+                                                    <label class="sr-only" for="inlineFormInputGroup">Username</label>
+                                                    <div class="input-group mb-2">
+                                                        <div class="input-group-prepend">
+                                                            <div class="input-group-text">@</div>
+                                                        </div>
+                                                        <input type="text" class="form-control" id="inlineFormInputGroup" placeholder="Username">
+                                                    </div>
+                                                </div>
+                                                <div class="col-auto">
+                                                    <div class="custom-control custom-checkbox mb-2">
+                                                        <input type="checkbox" class="custom-control-input" id="autoSizingCheck">
+                                                        <label class="custom-control-label" for="autoSizingCheck">Remember me</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-auto">
+                                                    <button type="submit" class="btn btn-primary mb-2">Submit</button>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div> <!-- end card-body-->
+                                </div> <!-- end card-->
+        
+                            </div> <!-- end col -->
+                        </div>
+                        <!-- end row-->
+
+                    </div> <!-- container-fluid -->
+                </div>
+                <!-- End Page-content -->
+@endsection
