@@ -263,9 +263,9 @@ class DatabaseSeeder extends Seeder
         // OSIS-001 s.d. OSIS-005: BELUM DIPAKAI (siap diuji coba langsung!)
         // OSIS-006 s.d. OSIS-010: SUDAH DIPAKAI (untuk demo hasil real-time Panitia)
         $tokensData = [
-            ['token' => 'OSIS-001', 'student_name' => 'Raka Pratama', 'kelas' => 'X IPA 1', 'vote_for' => null],
-            ['token' => 'OSIS-002', 'student_name' => 'Nadia Putri', 'kelas' => 'X IPA 2', 'vote_for' => null],
-            ['token' => 'OSIS-003', 'student_name' => 'Dimas Saputra', 'kelas' => 'X IPS 1', 'vote_for' => null],
+            ['token' => 'OSIS-001', 'student_name' => 'Al Fath Maulana Kahfi', 'kelas' => 'X IPA 1', 'vote_for' => null],
+            ['token' => 'OSIS-002', 'student_name' => 'Anis Sufilah', 'kelas' => 'X IPA 2', 'vote_for' => null],
+            ['token' => 'OSIS-003', 'student_name' => 'Rizky Harditya Putra', 'kelas' => 'X IPS 1', 'vote_for' => null],
             ['token' => 'OSIS-004', 'student_name' => 'Aulia Rahmawati', 'kelas' => 'XI IPA 1', 'vote_for' => null],
             ['token' => 'OSIS-005', 'student_name' => 'Fajar Nugroho', 'kelas' => 'XI IPS 2', 'vote_for' => null],
             ['token' => 'OSIS-006', 'student_name' => 'Intan Permata', 'kelas' => 'XII IPA 1', 'vote_for' => '01'],

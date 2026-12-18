@@ -13,17 +13,19 @@
 
         @include('admin.partials.header')
 
+        <!-- Main Content -->
         @yield('content')
 
+        <!-- Footer -->
         @include('admin.partials.footer')
-
-        </div>
-        <!-- end main content-->
 
     </div>
     <!-- END layout-wrapper -->
 
+    <!-- Scripts -->
     @include('admin.partials.scripts')
+
+    <!-- Page Specific Scripts -->
     @stack('scripts')
 
 </body>

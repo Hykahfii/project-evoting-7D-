@@ -11,9 +11,15 @@ class EnsureUserIsAdmin
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if (!Auth::check() || !Auth::user()->canViewLiveResults()) {
-            return redirect()->route('panitia.login')
-                ->with('error', 'Silakan login menggunakan akun Panitia atau Super Admin terlebih dahulu.');
+        if (!Auth::check()) {
+            return redirect()->route('AdminLogin')
+                ->with('error', 'Silakan login menggunakan akun Super Admin terlebih dahulu.');
+        }
+
+        // Panel Admin (Drezoc) khusus Super Admin; Panitia tetap di halaman Landing.
+        if (!Auth::user()->isSuperAdmin()) {
+            return redirect()->route('panitia.paslon.index')
+                ->with('info', 'Menu kelola pemilihan untuk Panitia tersedia langsung di halaman ini (tab Paslon & Token Peserta).');
         }
 
         return $next($request);

@@ -12,14 +12,84 @@ use Illuminate\Support\Str;
 
 class AdminTransactionController extends Controller
 {
-    public function index()
+    /**
+     * Daftar transaksi, ringkasan, pencarian, dan filter.
+     */
+    public function index(Request $request)
     {
         $user = Auth::user();
         $isSuperAdmin = $user->isSuperAdmin();
 
-        $transactions = $isSuperAdmin
-            ? Transaction::with(['user', 'package', 'verifier'])->latest('id')->get()
-            : Transaction::with(['package'])->where('user_id', $user->id)->latest('id')->get();
+        $validated = $request->validate([
+            'search' => ['nullable', 'string', 'max:100'],
+            'status' => ['nullable', 'in:pending,proof_uploaded,paid,cancelled'],
+            'date_from' => ['nullable', 'date'],
+            'date_to' => [
+                'nullable',
+                'date',
+                'after_or_equal:date_from',
+            ],
+        ]);
+
+        $search = trim($validated['search'] ?? '');
+        $status = $validated['status'] ?? '';
+        $dateFrom = $validated['date_from'] ?? '';
+        $dateTo = $validated['date_to'] ?? '';
+
+        $query = Transaction::query()
+            ->with(['user', 'package', 'verifier']);
+
+        if (!$isSuperAdmin) {
+            $query->where('user_id', $user->id);
+        }
+
+        if ($search !== '') {
+            $query->where(function ($q) use ($search) {
+                $q->where('invoice_code', 'like', "%{$search}%")
+                    ->orWhere('school_name', 'like', "%{$search}%")
+                    ->orWhere('election_title', 'like', "%{$search}%")
+                    ->orWhere('payment_method', 'like', "%{$search}%")
+                    ->orWhere('sender_name', 'like', "%{$search}%")
+                    ->orWhereHas('user', function ($userQuery) use ($search) {
+                        $userQuery->where('name', 'like', "%{$search}%")
+                            ->orWhere('email', 'like', "%{$search}%");
+                    });
+            });
+        }
+
+        if ($status === 'proof_uploaded') {
+            $query->where('status', 'pending')
+                ->whereNotNull('payment_proof')
+                ->where('payment_proof', '!=', '');
+        } elseif ($status !== '') {
+            $query->where('status', $status);
+        }
+
+        if ($dateFrom !== '') {
+            $query->whereDate('created_at', '>=', $dateFrom);
+        }
+
+        if ($dateTo !== '') {
+            $query->whereDate('created_at', '<=', $dateTo);
+        }
+
+        $transactions = $query->latest('id')->get();
+
+        $summary = null;
+
+        if ($isSuperAdmin) {
+            $summary = [
+                'total' => Transaction::count(),
+                'pending' => Transaction::where('status', 'pending')->count(),
+                'proof_uploaded' => Transaction::where('status', 'pending')
+                    ->whereNotNull('payment_proof')
+                    ->where('payment_proof', '!=', '')
+                    ->count(),
+                'paid' => Transaction::where('status', 'paid')->count(),
+                'cancelled' => Transaction::where('status', 'cancelled')->count(),
+                'revenue' => Transaction::where('status', 'paid')->sum('amount'),
+            ];
+        }
 
         $packages = Package::orderBy('price')->get();
         $userElection = $user->activeElection();
@@ -28,10 +98,18 @@ class AdminTransactionController extends Controller
             'isSuperAdmin',
             'transactions',
             'packages',
-            'userElection'
+            'userElection',
+            'summary',
+            'search',
+            'status',
+            'dateFrom',
+            'dateTo'
         ));
     }
 
+    /**
+     * Verifikasi pembayaran oleh Super Admin.
+     */
     public function verify(Transaction $transaction)
     {
         if (!Auth::user()->isSuperAdmin()) {
@@ -39,7 +117,10 @@ class AdminTransactionController extends Controller
         }
 
         if ($transaction->isPaid()) {
-            return back()->with('info', "Transaksi {$transaction->invoice_code} sudah lunas.");
+            return back()->with(
+                'info',
+                "Transaksi {$transaction->invoice_code} sudah lunas."
+            );
         }
 
         DB::transaction(function () use ($transaction) {
@@ -68,7 +149,11 @@ class AdminTransactionController extends Controller
                     'package_id' => $transaction->package_id,
                     'transaction_id' => $transaction->id,
                     'title' => $transaction->election_title,
-                    'slug' => Str::slug($transaction->school_name . '-' . now()->format('Y') . '-' . Str::random(4)),
+                    'slug' => Str::slug(
+                        $transaction->school_name . '-' .
+                        now()->format('Y') . '-' .
+                        Str::random(4)
+                    ),
                     'school_name' => $transaction->school_name,
                     'period' => '2026/2027',
                     'location' => $transaction->school_name,
@@ -81,9 +166,15 @@ class AdminTransactionController extends Controller
             }
         });
 
-        return back()->with('success', "Transaksi {$transaction->invoice_code} berhasil diverifikasi Lunas & paket Panitia sudah diaktifkan!");
+        return back()->with(
+            'success',
+            "Transaksi {$transaction->invoice_code} berhasil diverifikasi Lunas & paket Panitia sudah diaktifkan!"
+        );
     }
 
+    /**
+     * Membatalkan transaksi.
+     */
     public function cancel(Transaction $transaction)
     {
         if (!Auth::user()->isSuperAdmin()) {
@@ -91,7 +182,10 @@ class AdminTransactionController extends Controller
         }
 
         if ($transaction->isPaid()) {
-            return back()->with('error', 'Transaksi yang sudah lunas tidak dapat dibatalkan.');
+            return back()->with(
+                'error',
+                'Transaksi yang sudah lunas tidak dapat dibatalkan.'
+            );
         }
 
         $transaction->update([
@@ -99,9 +193,15 @@ class AdminTransactionController extends Controller
             'notes' => 'Dibatalkan oleh Super Admin.',
         ]);
 
-        return back()->with('success', "Transaksi {$transaction->invoice_code} telah dibatalkan.");
+        return back()->with(
+            'success',
+            "Transaksi {$transaction->invoice_code} telah dibatalkan."
+        );
     }
 
+    /**
+     * Memperbarui pengaturan paket.
+     */
     public function updatePackage(Request $request, Package $package)
     {
         if (!Auth::user()->isSuperAdmin()) {
@@ -118,6 +218,9 @@ class AdminTransactionController extends Controller
 
         $package->update($data);
 
-        return back()->with('success', "Pengaturan {$package->name} berhasil diperbarui.");
+        return back()->with(
+            'success',
+            "Pengaturan {$package->name} berhasil diperbarui."
+        );
     }
 }

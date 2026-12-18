@@ -1,0 +1,212 @@
+
+/* Efek kartu penjualan dashboard */
+.dashboard-sales-card {
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.dashboard-sales-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =====================================
+   DASHBOARD PENJUALAN
+===================================== */
+
+.dashboard-sales-card {
+    min-height: 180px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.dashboard-sales-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+}
+
+
+/* =====================================
+   DASHBOARD GRAFIK
+===================================== */
+
+.dashboard-chart-card {
+    min-height: 340px;
+    border-radius: 6px;
+}
+
+.dashboard-chart-card .card-title {
+    margin-bottom: 8px;
+}
+
+
+/* =====================================
+   RESPONSIVE MOBILE
+===================================== */
+
+@media (max-width: 767px) {
+
+    .dashboard-sales-card {
+        min-height: 150px;
+    }
+
+    .dashboard-chart-card {
+        min-height: 320px;
+    }
+
+}
+
+
+/* =========================================
+   MODERN SALES OVERVIEW
+========================================= */
+
+.sales-overview {
+    margin-bottom: 12px;
+}
+
+.sales-card-link {
+    display: block;
+    text-decoration: none !important;
+    color: inherit !important;
+}
+
+.sales-modern-card {
+    position: relative;
+    min-height: 145px;
+    padding: 18px 20px;
+    background: #ffffff;
+    border: 1px solid #e9edf5;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(20, 40, 80, 0.035);
+    transition: all 0.25s ease;
+    overflow: hidden;
+}
+
+.sales-modern-card:hover {
+    transform: translateY(-3px);
+    border-color: #b9ccf7;
+    box-shadow: 0 10px 25px rgba(30, 70, 140, 0.09);
+}
+
+.sales-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.sales-card-label {
+    display: block;
+    color: #8491a5;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    margin-bottom: 5px;
+}
+
+.sales-card-name {
+    color: #26364d;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.sales-card-icon {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #edf3ff;
+    color: #3979df;
+    border-radius: 9px;
+    font-size: 19px;
+}
+
+.sales-card-amount {
+    margin-top: 15px;
+    color: #1d2d45;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.8px;
+}
+
+.sales-currency {
+    font-size: 15px;
+    font-weight: 500;
+    color: #75849a;
+    margin-right: 2px;
+}
+
+.sales-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 13px;
+}
+
+.sales-card-period {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #8491a5;
+    font-size: 11px;
+}
+
+.sales-status-dot {
+    width: 7px;
+    height: 7px;
+    background: #20c997;
+    border-radius: 50%;
+}
+
+.sales-card-arrow {
+    color: #9aa8bc;
+    font-size: 17px;
+    transition: transform 0.2s ease;
+}
+
+.sales-modern-card:hover .sales-card-arrow {
+    transform: translate(3px, -3px);
+    color: #3979df;
+}
+
+
+/* TOTAL CARD */
+
+.sales-total-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f4f7ff 100%);
+    border-color: #d9e5ff;
+}
+
+.sales-total-card .sales-card-amount {
+    color: #3979df;
+}
+
+.sales-total-icon {
+    background: #3979df;
+    color: #ffffff;
+}
+
+.sales-total-card .sales-status-dot {
+    background: #3979df;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 767px) {
+
+    .sales-modern-card {
+        min-height: 135px;
+        padding: 16px;
+    }
+
+    .sales-card-amount {
+        font-size: 22px;
+    }
+
+}
+

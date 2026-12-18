@@ -10,15 +10,35 @@ class HomeController extends Controller
 {
     public function index()
     {
-        $packages = Package::where('is_active', true)->orderBy('price')->get();
+        // Mengambil semua paket yang aktif.
+        // Urutan berdasarkan ID agar paket tampil sesuai urutan penambahan.
+        $packages = Package::where('is_active', true)
+            ->orderBy('id', 'asc')
+            ->get();
+
+        // Mengambil pemilihan yang sedang aktif.
         $activeElection = Election::with('package')
-            ->withCount(['candidates', 'voterTokens', 'votes'])
+            ->withCount([
+                'candidates',
+                'voterTokens',
+                'votes'
+            ])
             ->where('is_active', true)
             ->latest('id')
             ->first();
 
-        $userElection = Auth::check() ? Auth::user()->activeElection() : null;
+        // Mengambil pemilihan aktif milik pengguna yang sedang login.
+        $userElection = Auth::check()
+            ? Auth::user()->activeElection()
+            : null;
 
-        return view('landing.home', compact('packages', 'activeElection', 'userElection'));
+        return view(
+            'landing.home',
+            compact(
+                'packages',
+                'activeElection',
+                'userElection'
+            )
+        );
     }
 }

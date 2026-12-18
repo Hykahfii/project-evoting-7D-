@@ -1,4 +1,17 @@
 <!-- header -->
+<style>
+    @media (min-width: 992px) {
+        .header-area .main-menu ul li {
+            margin-left: 24px;
+        }
+        .header-area .main-menu ul li:first-child {
+            margin-left: 0;
+        }
+        .header-area .main-menu ul li a {
+            white-space: nowrap;
+        }
+    }
+</style>
 <header id="home" class="header-area">
     <div id="header-sticky" class="menu-area">
         <div class="container">
@@ -39,22 +52,42 @@
                                     </li>
 
                                     @auth
-                                        <li class="{{ request()->routeIs('AdminDashboard') ? 'active' : '' }}">
-                                            <a href="{{ route('AdminDashboard') }}">Panel Admin</a>
-                                        </li>
+                                        @if (auth()->user()->isSuperAdmin())
+                                            <li class="{{ request()->routeIs('AdminDashboard') ? 'active' : '' }}">
+                                                <a href="{{ route('AdminDashboard') }}">Panel Admin</a>
+                                            </li>
+                                        @else
+                                            <li class="{{ request()->routeIs('panitia.paslon.*') ? 'active' : '' }}">
+                                                <a href="{{ route('panitia.paslon.index') }}">Masukkan Paslon</a>
+                                            </li>
+                                        @endif
                                     @else
                                         <li class="{{ request()->routeIs('panitia.login') ? 'active' : '' }}">
                                             <a href="{{ route('panitia.login') }}">Login Panitia</a>
                                         </li>
                                     @endauth
 
-                                    <li class="d-xl-none {{ request()->routeIs('voter.gate') || request()->routeIs('bilik-suara') ? 'active' : '' }}">
-                                        <a href="{{ session()->has('voting_role') ? route('bilik-suara') : route('voter.gate') }}">
-                                            {{ session()->has('voting_role') ? 'Bilik Suara' : 'Masuk Token' }}
-                                        </a>
-                                    </li>
+                                    @auth
+                                        <li class="d-xl-none">
+                                            <a href="{{ route('panitia.logout') }}"
+                                               onclick="event.preventDefault(); document.getElementById('mobile-logout-form').submit();">
+                                                Keluar ({{ \Illuminate\Support\Str::limit(auth()->user()->name, 12) }})
+                                            </a>
+                                        </li>
+                                    @else
+                                        <li class="d-xl-none {{ request()->routeIs('voter.gate') || request()->routeIs('bilik-suara') ? 'active' : '' }}">
+                                            <a href="{{ session()->has('voting_role') ? route('bilik-suara') : route('voter.gate') }}">
+                                                {{ session()->has('voting_role') ? 'Bilik Suara' : 'Masuk Token' }}
+                                            </a>
+                                        </li>
+                                    @endauth
                                 </ul>
                             </nav>
+                            @auth
+                                <form id="mobile-logout-form" action="{{ route('panitia.logout') }}" method="POST" style="display:none;">
+                                    @csrf
+                                </form>
+                            @endauth
                         </div>
                     </div>
 
@@ -63,18 +96,18 @@
                             @auth
                                 <form action="{{ route('panitia.logout') }}" method="POST" style="display:inline;">
                                     @csrf
-                                    <button type="submit" class="btn" style="padding: 14px 24px;">
+                                    <button type="submit" class="btn" style="padding: 14px 22px; white-space: nowrap;">
                                         <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
                                         Keluar ({{ \Illuminate\Support\Str::limit(auth()->user()->name, 10) }})
                                     </button>
                                 </form>
                             @elseif (session()->has('voting_role'))
-                                <a href="{{ route('bilik-suara') }}" class="btn" style="padding: 14px 24px;">
+                                <a href="{{ route('bilik-suara') }}" class="btn" style="padding: 14px 22px; white-space: nowrap;">
                                     <i class="far fa-check-square" aria-hidden="true"></i>
                                     Bilik Suara
                                 </a>
                             @else
-                                <a href="{{ route('voter.gate') }}" class="btn" style="padding: 14px 24px;">
+                                <a href="{{ route('voter.gate') }}" class="btn" style="padding: 14px 22px; white-space: nowrap;">
                                     <i class="fas fa-key" aria-hidden="true"></i>
                                     Masuk Bilik Suara
                                 </a>

@@ -1,6 +1,6 @@
 @extends('landing.layouts.app')
 
-@section('title', 'Hasil Pemilihan OSIS — ' . ($election->school_name ?? 'SMA Nusantara'))
+@section('title', 'Hasil Pemilihan OSIS — ' . ($election->school_name ?? 'E-Voting OSIS'))
 
 @push('styles')
 <style>
@@ -56,7 +56,7 @@
         </span>
         <h1 style="color:#fff; font-weight:800; margin-bottom:8px;">Hasil Pemilihan OSIS</h1>
         <p style="color:rgba(255,255,255,0.88); margin-bottom:0;">
-            {{ $election->school_name ?? 'SMA Nusantara' }} • Periode {{ $election->period ?? '2026/2027' }}
+            {{ $election->school_name ?? (auth()->user()->school_name ?? 'SMA Nusantara') }} • Periode {{ $election->period ?? '2026/2027' }}
         </p>
     </div>
 </section>
@@ -72,7 +72,21 @@
             </div>
         @endif
 
-        @if ($canViewLive && $election)
+        @if ($canViewLive && !$election)
+            <div class="row justify-content-center">
+                <div class="col-lg-7">
+                    <div class="ev-hasil-card text-center py-5">
+                        <h3 style="color:#002691; font-weight:800; margin-bottom:10px;">Belum Ada Paket Aktif</h3>
+                        <p style="color:#5b6b84; margin-bottom:24px;">
+                            Pilih Paket A atau Paket B dan selesaikan pembayaran QRIS untuk mulai menjalankan pemilihan dan memantau hasil suara real-time.
+                        </p>
+                        <a href="{{ route('Home') }}#paket-langganan" class="btn">
+                            <i class="fas fa-qrcode mr-1"></i> Pilih Paket Langganan
+                        </a>
+                    </div>
+                </div>
+            </div>
+        @elseif ($canViewLive && $election)
             <!-- TAMPILAN KHUSUS PANITIA & SUPER ADMIN (REAL-TIME DB) -->
             <div class="ev-hasil-card mb-4">
                 <div class="d-flex flex-wrap justify-content-between align-items-center mb-4" style="gap:12px;">
@@ -83,9 +97,14 @@
                             (Kuota: {{ $totalTokens }}/{{ $election->package->max_voters ?? 10 }} Token • {{ $results->count() }}/{{ $election->package->max_candidates ?? 4 }} Paslon)
                         </span>
                     </div>
-                    <div class="text-md-right">
-                        <span style="font-size:12px; color:#6b7b93; display:block;">Token Panitia (Berkali-kali Pakai)</span>
-                        <code style="font-size:15px; font-weight:800; color:#ff007a;">{{ $election->panitia_token }}</code>
+                    <div class="d-flex flex-wrap align-items-center" style="gap:12px;">
+                        <div class="text-md-right">
+                            <span style="font-size:12px; color:#6b7b93; display:block;">Token Panitia (Berkali-kali Pakai)</span>
+                            <code style="font-size:15px; font-weight:800; color:#ff007a;">{{ $election->panitia_token }}</code>
+                        </div>
+                        <a href="{{ route('panitia.paslon.index') }}" class="btn btn-sm" style="padding:10px 16px; background:#002691;">
+                            <i class="fas fa-user-plus mr-1"></i> Kelola Paslon &amp; Token
+                        </a>
                     </div>
                 </div>
 
@@ -110,7 +129,7 @@
                     </div>
                 </div>
 
-                @foreach ($results as $rank => $paslon)
+                @forelse ($results as $rank => $paslon)
                     <div class="p-3 mb-3" style="border:1px solid #e4ebf5; border-radius:14px; background:#fbfdff;">
                         <div class="d-flex flex-wrap justify-content-between align-items-center mb-2" style="gap:10px;">
                             <div class="d-flex align-items-center" style="gap:12px;">
@@ -131,15 +150,22 @@
                             <div class="ev-progress-fill" style="width: {{ $paslon->percentage }}%;"></div>
                         </div>
                     </div>
-                @endforeach
+                @empty
+                    <div class="text-center py-4">
+                        <p class="text-muted mb-3">Belum ada pasangan calon untuk dihitung suaranya.</p>
+                        <a href="{{ route('panitia.paslon.index') }}" class="btn">
+                            <i class="fas fa-user-plus mr-1"></i> Masukkan Paslon Sekarang
+                        </a>
+                    </div>
+                @endforelse
 
-                @if (($election->package->slug ?? '') === 'paket-a')
+                @if (isset($nextUpgradePackage) && $nextUpgradePackage)
                     <div class="p-3 mt-4 d-flex flex-wrap justify-content-between align-items-center" style="background:#fff5fa; border:1px solid #ffd1e6; border-radius:12px; gap:12px;">
                         <div style="font-size:14px; color:#7a003a;">
-                            <strong>Butuh kapasitas lebih dari 10 pemilih atau 4 paslon?</strong> Upgrade ke <strong>Paket B (Pro)</strong> untuk 20 pemilih &amp; 6 paslon.
+                            <strong>Butuh kapasitas lebih dari {{ $election->package->max_voters ?? 0 }} pemilih atau {{ $election->package->max_candidates ?? 0 }} paslon?</strong> Upgrade ke <strong>{{ $nextUpgradePackage->name }}</strong> untuk {{ $nextUpgradePackage->max_voters }} pemilih &amp; {{ $nextUpgradePackage->max_candidates }} paslon.
                         </div>
-                        <a href="{{ route('paket.show', 'paket-b') }}" class="btn btn-sm" style="padding:10px 18px;">
-                            <i class="fas fa-arrow-up mr-1"></i> Upgrade ke Paket B
+                        <a href="{{ route('paket.show', $nextUpgradePackage->slug) }}" class="btn btn-sm" style="padding:10px 18px;">
+                            <i class="fas fa-arrow-up mr-1"></i> Upgrade ke {{ $nextUpgradePackage->name }}
                         </a>
                     </div>
                 @endif

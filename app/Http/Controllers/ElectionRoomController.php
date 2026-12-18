@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Candidate;
 use App\Models\Election;
+use App\Models\Package;
 use App\Models\Vote;
 use App\Models\VoterToken;
 use Illuminate\Http\Request;
@@ -14,21 +15,31 @@ class ElectionRoomController extends Controller
 {
     private function resolveElection(Request $request): ?Election
     {
-        if ($request->session()->has('election_id')) {
-            $election = Election::with(['package', 'candidates'])->find($request->session()->get('election_id'));
-            if ($election) {
-                return $election;
-            }
+        // 1. Jika masuk lewat Gerbang Token (Peserta 1x pakai atau Token Panitia)
+        if ($request->session()->has('voting_role') && $request->session()->has('election_id')) {
+            return Election::with(['package', 'candidates'])->find($request->session()->get('election_id'));
         }
 
-        if (Auth::check()) {
+        // 2. Jika login sebagai Panitia -> strictly hanya pemilihan miliknya sendiri (tidak jatuh ke sekolah lain)
+        if (Auth::check() && Auth::user()->isPanitia()) {
             $own = Auth::user()->activeElection();
-            if ($own) {
-                return $own->load(['package', 'candidates']);
-            }
+            return $own ? $own->load(['package', 'candidates']) : null;
         }
 
-        return Election::with(['package', 'candidates'])
+        // 3. Jika login sebagai Super Admin -> bisa pantau pemilihan aktif (atau via ?election_id=)
+        if (Auth::check() && Auth::user()->isSuperAdmin()) {
+            $id = $request->query('election_id');
+            if ($id) {
+                return Election::with(['package', 'candidates'])->find($id);
+            }
+            return Election::with(['package', 'candidates'])
+                ->where('is_active', true)
+                ->latest('id')
+                ->first();
+        }
+
+        // 4. Pengunjung umum (mis. membuka /hasil sebelum login) -> metadata umum saja, angka suara tetap terkunci
+        return Election::with(['package'])
             ->where('is_active', true)
             ->latest('id')
             ->first();
@@ -47,9 +58,20 @@ class ElectionRoomController extends Controller
     public function bilikSuara(Request $request)
     {
         $election = $this->resolveElection($request);
-        $candidates = $election ? $election->candidates : collect();
-
         $votingRole = $request->session()->get('voting_role');
+
+        if (!$votingRole && Auth::check() && Auth::user()->isPanitia()) {
+            if (!$election) {
+                return redirect()->route('panitia.paslon.index')
+                    ->with('info', 'Pilih dan aktifkan paket terlebih dahulu sebelum membuka pratinjau Bilik Suara.');
+            }
+            if ($election->candidates->isEmpty()) {
+                return redirect()->route('panitia.paslon.index')
+                    ->with('info', 'Tambahkan minimal 1 pasangan calon terlebih dahulu sebelum melihat pratinjau Bilik Suara.');
+            }
+        }
+
+        $candidates = $election ? $election->candidates : collect();
         $isPreviewMode = ($votingRole !== 'voter');
         $activeTokenCode = $request->session()->get('active_token_code');
         $voterName = $request->session()->get('voter_name');
@@ -123,6 +145,7 @@ class ElectionRoomController extends Controller
         $request->session()->forget([
             'voting_role',
             'voter_token_id',
+            'election_id',
             'active_token_code',
             'voter_name',
             'voter_kelas',
@@ -163,7 +186,15 @@ class ElectionRoomController extends Controller
             })->sortByDesc('votes_count')->values();
         }
 
+        $nextUpgradePackage = ($canViewLive && $election && $election->package)
+            ? Package::where('is_active', true)
+                ->where('price', '>', $election->package->price)
+                ->orderBy('price', 'asc')
+                ->first()
+            : null;
+
         return view('landing.hasil', compact(
+            'nextUpgradePackage',
             'canViewLive',
             'election',
             'results',
